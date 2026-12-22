@@ -415,6 +415,7 @@ dependencies = [
     { name = "black" },
     { name = "isort" },
     { name = "langchain" },
+    { name = "langchain-core" },
     { name = "langchain-openai" },
     { name = "python-dotenv" },
 ]
@@ -424,6 +425,7 @@ requires-dist = [
     { name = "black", specifier = ">=26.12.0" },
     { name = "isort", specifier = ">=9.0.2" },
     { name = "langchain", specifier = ">=1.7.1" },
+    { name = "langchain-core", specifier = ">=1.9.6" },
     { name = "langchain-openai", specifier = ">=1.8.11" },
     { name = "python-dotenv", specifier = ">=1.2.4" },
 ]
