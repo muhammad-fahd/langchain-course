@@ -4,30 +4,31 @@ from langchain_openai import ChatOpenAI
 from langchain.agents import create_agent
 from langchain.tools import tool
 from langchain_core.messages import HumanMessage
-from tavily import TavilyClient
+from langchain_tavily import TavilySearch
+from typing import List
+from pydantic import BaseModel, Field
 
 load_dotenv()
 
+class Source(BaseModel):
+    """
+    Schema for a source of information for agent.
+    """
+    url: str = Field(description="The URL of the source")
 
-def search(query: str):
+class AgentResponse(BaseModel):
     """
-    Tool that searches a query over the internet.
-    Arguments:
-        query: The query to search for.
-    Returns:
-        The search results.
+    Schema for the response from the agent.
     """
-    print(f"Searching for: {query} over the internet...")
-    tavily_client = TavilyClient()
-    query_response = tavily_client.search(query)
-    return query_response
+    answer: str = Field(description="The answer from the agent for query")
+    sources: List[Source] = Field(default_factory=list, description="List of sources used to generate the answer")
 
 
 def search_by_tavily():
 
-    llm = ChatOpenAI(temperature=0, model="gpt-5.2-2025-12-11", max_tokens=200)
-    tools = [search]
-    agent = create_agent(model=llm, tools=tools)
+    llm = ChatOpenAI(temperature=0, model="gpt-5.2-2025-12-11")
+    tools = [TavilySearch()]
+    agent = create_agent(model=llm, tools=tools, response_format=AgentResponse)
 
     response = agent.invoke(
         {
