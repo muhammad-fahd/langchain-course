@@ -9,5 +9,8 @@ class AgentResponse(BaseModel):
     """
     Schema for the response from the agent.
     """
+
     answer: str = Field(description="The answer from the agent for query")
-    sources: List[Source] = Field(default_factory=list, description="List of sources used to generate the answer")
+    sources: List[Source] = Field(
+        default_factory=list, description="List of sources used to generate the answer"
+    )
