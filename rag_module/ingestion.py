@@ -12,7 +12,7 @@ from langchain_pinecone import PineconeVectorStore
 
 load_dotenv()
 
-def run_agent():
+def ingest():
     print("Index stats......")
 
     index_name = os.environ["PINECONE_INDEX_NAME"]
